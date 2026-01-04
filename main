@@ -1,0 +1,30 @@
+import random
+
+print("Welcome to the Language Mutation Playground!")
+print("Type a sentence, and watch it mutate! Type 'quit' to exit.\n")
+
+def mutate_text(text):
+    words = text.split()
+    new_words = []
+    for w in words:
+        choice = random.randint(0, 4)
+        if choice == 0:  
+            new_words.append(w[::-1])
+        elif choice == 1:  
+            w_list = list(w)
+            random.shuffle(w_list)
+            new_words.append("".join(w_list))
+        elif choice == 2:  
+            new_words.append(w + random.choice(["-z", "-oo", "-ix", "-um"]))
+        elif choice == 3:  
+            new_words.append(w*2)
+        else: 
+            new_words.append(w)
+    random.shuffle(new_words) 
+    return " ".join(new_words)
+
+while True:
+    text = input("Enter a sentence: ")
+    if text.lower() == "quit":
+        break
+    print("Mutated:", mutate_text(text))
